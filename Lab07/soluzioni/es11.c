@@ -1,30 +1,28 @@
 #include <stdio.h>
-#define DIM 5 
+
+int conta_cifre_divisori(int n) {
+    int temp = n;
+    int count = 0;
+    
+    while (temp > 0) {
+        int cifra = temp % 10;
+        
+        // Evitare divisione per 0
+        if (cifra != 0) {
+            if (n % cifra == 0) {
+                count++;
+            }
+        }
+        
+        temp = temp / 10;
+    }
+    return count;
+}
 
 int main() {
-    float seq[DIM];
-    float somma_totale = 0.0, media;
-    int i;
-
-    printf("Inserisci %i numeri reali:\n", DIM);
-    for (i = 0; i < DIM; i++) {
-        scanf("%f", &seq[i]);
-        somma_totale += seq[i];
-    }
-
-    media = somma_totale / DIM;
-    printf("Media sequenza: %.2f\n", media);
-    printf("Terne con somma > media:\n");
-
-    // Scorre fino a DIM-2 perché una terna parte al massimo terzultimo elemento
-    for (i = 0; i < DIM - 2; i++) {
-        float somma_terna = seq[i] + seq[i+1] + seq[i+2];
-        
-        if (somma_terna > media) {
-            printf("[%.2f, %.2f, %.2f] Somma: %.2f\n", 
-                   seq[i], seq[i+1], seq[i+2], somma_terna);
-        }
-    }
-
+    int n;
+    printf("Inserisci n: ");
+    scanf("%i", &n);
+    printf("Cifre che sono divisori: %i\n", conta_cifre_divisori(n));
     return 0;
 }

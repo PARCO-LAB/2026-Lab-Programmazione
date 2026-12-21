@@ -1,23 +1,21 @@
 #include <stdio.h>
 
-int main() {
-    // Indici da 0 a 10, viene usato da 1 a 10 per comodità
-    int conteggio[11] = {0}; 
-    int voto;
-
-    printf("in: ");
-
-    do {
-        scanf("%i", &voto);
-        conteggio[voto]++;
-    } while(voto > 0 && voto <= 11);
-
-    printf("out: ");
-    for (int i = 1; i <= 10; i++) {
-        // Stampa quantità per ogni voto
-        printf("%i ", conteggio[i]);
+int isPrime(int n) {
+    if (n < 2) return 0; // 0 e 1 non sono primi
+    
+    // Controlla divisori da 2 fino a n-1
+    for (int i = 2; i < n; i++) {
+        if (n % i == 0) {
+            return 0; // Trovato un divisore, non è primo
+        }
     }
-    printf("\n");
+    return 1; // È primo
+}
 
+int main() {
+    int n;
+    scanf("%i", &n);
+
+    printf("%i\n", isPrime(n));
     return 0;
 }

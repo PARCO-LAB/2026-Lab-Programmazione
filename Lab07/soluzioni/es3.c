@@ -1,30 +1,18 @@
 #include <stdio.h>
 
-#define DIM 5
+int is_multiplo(int a, int b) {
+    if (b == 0) 
+        return 0; // Evita divisione per zero
+    if (a % b == 0) {
+        return 1;
+    }
+    return 0;
+}
 
 int main() {
-    int numeri[DIM];
-    int somma = 0;
-    int conta_validi = 0;
-    int i;
+    int n1, n2;
+    scanf("%i %i", &n1, &n2);
 
-    printf("in: ");
-    for (i = 0; i < DIM; i++) {
-        scanf("%i", &numeri[i]);
-    }
-
-    for (i = 0; i < DIM; i++) {
-        if (numeri[i] % 3 == 0) {
-            numeri[i] = 0;
-        } else {
-            somma += numeri[i];
-            conta_validi++;
-        }
-    }
-
-    // Stampa media float
-    printf("out: %.2f\n", (float) somma  / conta_validi);
-    
-
+    printf("%i\n", is_multiplo(n1, n2));
     return 0;
 }

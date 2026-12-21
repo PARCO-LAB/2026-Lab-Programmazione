@@ -1,22 +1,22 @@
 #include <stdio.h>
 
-int main() {
-    float A[2][2];
-    float det;
-    int r, c;
-
-    printf("Inserisci i valori della matrice 2x2 (riga per riga):\n");
-    for (r = 0; r < 2; r++) {
-        for (c = 0; c < 2; c++) {
-            printf("A[%i][%i]: ", r, c);
-            scanf("%f", &A[r][c]);
+void stampa_rettangolo(int b, int h) {
+    for (int i = 0; i < h; i++) {
+        for (int j = 0; j < b; j++) {
+            // Stampa asterisco solo se siamo sul bordo
+            if (i == 0 || i == h - 1 || j == 0 || j == b - 1) {
+                printf("*");
+            } else {
+                printf(" ");
+            }
         }
+        printf("\n");
     }
+}
 
-    // Calcolo determinante: ad - bc
-    det = (A[0][0] * A[1][1]) - (A[0][1] * A[1][0]);
-
-    printf("Determinante: %.2f\n", det);
-
+int main() {
+    int b, h;
+    scanf("%i %i", &h, &b);
+    stampa_rettangolo(b, h);
     return 0;
 }

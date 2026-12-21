@@ -1,23 +1,20 @@
+/* es1_valore_assoluto.c */
 #include <stdio.h>
 
-#define DIM 10 // Direttiva pre-processing come suggerito
+// Definizione della funzione
+int valore_assoluto(int n) {
+    if (n < 0) {
+        return -n;
+    }
+    return n;
+}
 
 int main() {
-    int numeri[DIM];
-    int i;
+    int numero;
+    scanf("%i", &numero);
 
-    printf("in:\n", DIM);
-    // Input
-    for (i = 0; i < DIM; i++) {
-        scanf("%i", &numeri[i]);
-    }
-
-    printf("out: ");
-    // Stampa dal fondo all'inizio
-    for (i = DIM - 1; i >= 0; i--) {
-        printf("%i ", numeri[i]);
-    }
-    printf("\n");
+    int risultato = valore_assoluto(numero);
+    printf("%i\n", risultato);
 
     return 0;
 }

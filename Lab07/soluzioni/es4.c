@@ -1,32 +1,20 @@
 #include <stdio.h>
 
-#define DIM 10
+int potenza(int base, int esponente) {
+    int ris = 1;
+    for (int i = 0; i < esponente; i++) {
+        ris = ris * base;
+    }
+    return ris;
+}
 
 int main() {
-    int sequenza[DIM];
-    int x, i;
-    int uguali = 0, minori = 0, maggiori = 0;
+    int b, e;
+    printf("base: ");
+    scanf("%i", &b);
+    printf("esponente: ");
+    scanf("%i", &e);
 
-    printf("Inserisci %i numeri:\n", DIM);
-    for (i = 0; i < DIM; i++) {
-        scanf("%i", &sequenza[i]);
-    }
-
-    scanf("%i", &x);
-
-    for (i = 0; i < DIM; i++) {
-        if (sequenza[i] == x) {
-            uguali++;
-        } else if (sequenza[i] < x) {
-            minori++;
-        } else {
-            maggiori++;
-        }
-    }
-
-    printf("uguali: %i\n", uguali);
-    printf("minori: %i\n", minori);
-    printf("maggiori: %i\n", maggiori);
-
+    printf("%i^%i = %i\n", b, e, potenza(b, e));
     return 0;
 }

@@ -1,33 +1,29 @@
 #include <stdio.h>
 
-int main() {
-    int r, c;
-    int M[10][10];
+void stampa_isoscele(int b) {
+    if (b % 2 == 0 || b < 0) {
+        printf("La base deve essere positiva e dispari.\n");
+        return;
+    }
 
-    
-    // Costruisco tabella
-    for (r = 0; r <= 10; r++) {
-        for (c = 0; c <= 10; c++) {
-            // Calcolo prodotto riga * colonna
-            M[r][c] = r * c;
+    int altezza = (b / 2) + 1;
+
+    for (int i = 0; i < altezza; i++) {
+        // Stampa spazi iniziali
+        for (int s = 0; s < (b / 2) - i; s++) {
+            printf(" ");
         }
-    }
-    
-    
-    // Intestazione colonna X
-    printf("  X");
-    for (c = 0; c <= 10; c++) {
-        printf("%3i", c);
-    }
-    printf("\n");
-    // Stampo tabella
-    for (r = 0; r <= 10; r++) {
-        printf("%3i", r); // Intestazione riga
-        for (c = 0; c <= 10; c++) {
-            printf("%3i", M[r][c]);
+        // Stampa asterischi
+        for (int k = 0; k < (2 * i) + 1; k++) {
+            printf("*");
         }
         printf("\n");
     }
+}
 
+int main() {
+    int b;
+    scanf("%i", &b);
+    stampa_isoscele(b);
     return 0;
 }

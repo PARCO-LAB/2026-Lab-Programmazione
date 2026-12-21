@@ -1,38 +1,28 @@
 #include <stdio.h>
 
+// Funzione ausiliaria MCD (necessaria per mcm)
+int calcola_mcd(int a, int b) {
+    while (b != 0) {
+        int temp = b;
+        b = a % b;
+        a = temp;
+    }
+    return a;
+}
+
+int mcm(int a, int b) {
+    if (a == 0 || b == 0) 
+        return 0;
+    int prodotto = (int)a * b;
+    if (prodotto < 0) 
+        prodotto = -prodotto; 
+    return (int)(prodotto / calcola_mcd(a, b));
+}
+
 int main() {
-    float A[3][3];
-    float x, max_trovato;
-    int r, c;
-    int trovato = 0; // Per indicare se abbiamo trovato almeno un candidato
-
-    printf("Inserisci matrice 3x3:\n");
-    for (r = 0; r < 3; r++) {
-        for (c = 0; c < 3; c++) {
-            scanf("%f", &A[r][c]);
-        }
-    }
-
-    printf("Inserisci numero X: ");
-    scanf("%f", &x);
-
-    for (r = 0; r < 3; r++) {
-        for (c = 0; c < 3; c++) {
-            if (A[r][c] < x) {
-                // Se è il primo valido trovato o se è maggiore del massimo attuale
-                if (trovato == 0 || A[r][c] > max_trovato) {
-                    max_trovato = A[r][c];
-                    trovato = 1;
-                }
-            }
-        }
-    }
-
-    if (trovato) {
-        printf("Il maggiore tra gli elementi minori di %.2f e': %.2f\n", x, max_trovato);
-    } else {
-        printf("Nessun elemento minore di %.2f trovato.\n", x);
-    }
-
+    int a, b;
+    printf("Inserisci due numeri: ");
+    scanf("%i %i", &a, &b);
+    printf("mcm: %i\n", mcm(a, b));
     return 0;
 }
